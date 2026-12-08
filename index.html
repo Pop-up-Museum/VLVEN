@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLVEN · The deck box that is also your playmat</title>
+<meta name="description" content="VLVEN: a deck box and a playmat, built as one object. Coming soon.">
+<meta property="og:title" content="VLVEN · Coming soon">
+<meta property="og:description" content="The deck box that is also your playmat. Coming soon.">
+<meta property="og:image" content="img/logo-oro.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Goudy+Bookletter+1911&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F0E0C;--ink-2:#161411;--gold:#C3A15A;--gold-2:#DCC08A;--text:#E9E2D4;--mute:#9A9284;--line:rgba(195,161,90,.32);--hair:rgba(233,226,212,.12);
+--serif:"Goudy Bookletter 1911",Georgia,serif;--body:"EB Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse 120% 60% at 50% 0%,#1E1912 0%,var(--ink) 55%) var(--ink);color:var(--text);font-family:var(--body);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+header{border-bottom:1px solid var(--line);position:relative;z-index:2}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:34px;height:34px}
+.brand span{font-family:var(--serif);font-size:24px;letter-spacing:.3em;color:var(--gold-2)}
+.tag{font-family:var(--serif);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.glow{position:absolute;left:50%;top:330px;width:900px;height:560px;border-radius:50%;filter:blur(80px);opacity:.55;pointer-events:none;
+  background:radial-gradient(circle,#C3A15A 0%,#7A3E14 45%,transparent 70%);animation:drift 14s ease-in-out infinite;transform:translate(-50%,-50%)}
+@keyframes drift{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-46%,-54%) scale(1.15)}}
+.hero{position:relative;text-align:center;padding:86px 0 0}
+.hero .wrap{position:relative}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,84px);line-height:1.08;margin:20px auto 22px}
+h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(2deg);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*90ms + 150ms)}
+h1 em{font-style:normal}
+h1 em .w{background:linear-gradient(90deg,#DCC08A,#F6E7C1,#C3A15A,#DCC08A);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:rise 1s cubic-bezier(.2,.7,.2,1) calc(var(--i)*90ms + 150ms) forwards,shine 6s linear infinite}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% center}}
+.lead{font-size:clamp(19px,1.6vw,22px);color:#CFC7B8;max-width:54ch;margin:0 auto 34px;opacity:0;animation:fade 1s ease .9s forwards}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fade 1s ease 1.1s forwards}
+@keyframes fade{to{opacity:1}}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;font-family:var(--serif);font-size:14px;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold-2);transition:.25s}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-2);border-color:var(--gold-2)}
+/* the faded drawing */
+.drawing{position:relative;width:min(1100px,100%);margin:40px auto 0}
+.drawing video{display:block;width:100%;aspect-ratio:1600/876;mix-blend-mode:screen;filter:brightness(1.1) contrast(1.15);opacity:0;animation:fade 2.4s ease 1.6s forwards;
+  -webkit-mask-image:radial-gradient(ellipse 62% 60% at 55% 55%,#000 35%,transparent 75%);mask-image:radial-gradient(ellipse 62% 60% at 55% 55%,#000 35%,transparent 75%)}
+.dim{position:absolute;font-family:var(--serif);font-size:12px;letter-spacing:.26em;color:var(--mute);opacity:0;animation:fade 2s ease 2.4s forwards}
+.d1{left:6%;bottom:4%}.d2{right:6%;bottom:4%}
+.dim::before{content:"";display:inline-block;width:30px;height:1px;background:var(--line);vertical-align:middle;margin-right:10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:10px auto 0;opacity:0;animation:fade 2s ease 2.6s forwards}
+.st .sf{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0 6px}
+.st svg{width:100%;height:auto;display:block}
+.st span{display:block;margin-top:14px;text-align:left;font-family:var(--serif);font-size:22px}
+.st b{font-weight:400;color:var(--gold);margin-right:10px}
+.sq-floor{stroke:rgba(195,161,90,.4);stroke-width:.8}.sq-box{fill:none;stroke:#8C8578;stroke-width:1}.sq-t{fill:#8C8578;font:italic 9px var(--body);text-anchor:middle}
+.sq-mat{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s ease forwards}
+.st:nth-child(1) .sq-mat{animation-delay:2.8s}.st:nth-child(2) .sq-mat{animation-delay:3.2s}.st:nth-child(3) .sq-mat{animation-delay:3.6s}.st:nth-child(4) .sq-mat{animation-delay:4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.emblem{margin:70px auto 0;width:min(320px,60vw);opacity:0;animation:fade 2.4s ease 1.4s forwards}
+.emblem img{width:100%;display:block;animation:spin 120s linear infinite;filter:drop-shadow(0 0 40px rgba(195,161,90,.35))}
+@keyframes spin{to{rotate:360deg}}
+.note{text-align:center;font-style:italic;color:var(--mute);margin:70px auto 0;max-width:46ch}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:26px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:15px;font-style:italic;color:#6E685D}
+footer a{color:var(--gold-2);font-style:normal}
+@media (max-width:760px){header .tag{display:none}.steps{grid-template-columns:1fr 1fr}.dim{font-size:9px}.glow{width:520px;height:420px;top:280px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}h1 .w,.lead,.ctas,.drawing video,.dim,.steps{opacity:1;transform:none}.sq-mat{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand"><img src="img/logo-oro.png" alt=""><span>VLVEN</span></span><span class="tag">Coming soon</span></div></header>
+<section class="hero"><div class="glow"></div><div class="wrap">
+  <span class="tag">The VLVEN Deck Box · Coming soon</span>
+  <h1><span data-split>The deck box that is</span><br><span data-split>also your</span> <em><span data-split>playmat.</span></em></h1>
+  <p class="lead">Three decks, one battlefield, one object. Something new is coming to the table.</p>
+  <div class="ctas"><a class="btn btn-gold" href="https://instagram.com/vlven.official" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg> Follow on Instagram</a><a class="btn" href="mailto:vlvenaccessories@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg> Write to us</a></div>
+  <div class="emblem"><img src="img/logo-oro.png" alt="The four serpents of VLVEN"></div>
+  <p class="note">Designed in Milan. Revealed soon.</p>
+</div></section>
+<footer><div class="wrap"><span>© 2026 VLVEN · Milano</span><a href="mailto:vlvenaccessories@gmail.com">vlvenaccessories@gmail.com</a></div></footer>
+<script>
+(function(){let i=0;document.querySelectorAll("h1 [data-split]").forEach(el=>{el.innerHTML=el.textContent.split(" ").map(w=>`<span class="w" style="--i:${i++}">${w}</span>`).join(" ")})})();
+</script>
+</body>
+</html>
